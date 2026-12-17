@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kang Shuai | Causal inference</title>
+  <meta name="description" content="Kang Shuai’s selected publications on causal inference, instrumental variables, non-Gaussianity, and mediation analysis. Journal links, summaries, and BibTeX citations.">
+  <meta name="author" content="Kang Shuai">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23105f59'/%3E%3Cpath d='M11 28 19 10 30 27H11' stroke='white' stroke-width='2' fill='none'/%3E%3Cg fill='white'%3E%3Ccircle cx='11' cy='28' r='4'/%3E%3Ccircle cx='30' cy='27' r='4'/%3E%3C/g%3E%3Ccircle cx='19' cy='10' r='5' fill='%23ffb176'/%3E%3C/svg%3E">
+  <script>
+    try {
+      const mode = localStorage.getItem('ks-theme');
+      if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper:#fdfdfb; --ink:#182f34; --text:#384d52; --muted:#55696d;
+      --line:#dce5e1; --green:#09685f; --accent:#c55c32; --wash:#eef5f2;
+      --serif:Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme:dark;
+      --paper:#122126; --ink:#f0f5f2; --text:#c9d7d6; --muted:#acc1c2;
+      --line:#32494b; --green:#8fdcca; --accent:#f5a478; --wash:#1d3438;
+    }
+    * {box-sizing:border-box}
+    html {scroll-padding-top:105px}
+    body {margin:0; background:var(--paper); color:var(--text); font:16px/1.62 var(--sans); -webkit-font-smoothing:antialiased}
+    a,button {color:inherit; text-decoration:none}
+    button {background:none; border:0; cursor:pointer; padding:0; font:inherit}
+    [hidden] {display:none!important}
+    :focus-visible {outline:3px solid var(--accent); outline-offset:5px; border-radius:2px}
+    a:hover,button:hover {color:var(--green)}
+    .wrap {max-width:1128px; width:89%; margin-inline:auto}
+    .skip {position:absolute; z-index:10; left:-200vw; background:var(--paper); padding:10px}
+    .skip:focus {left:12px;top:6px}
+    svg {display:block;flex:none}
+    .icon {width:1.15em; height:1.15em; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+    .inline {display:inline-flex; align-items:center; gap:7px}
+    header {position:sticky; z-index:5; top:0; background:var(--paper); border-bottom:1px solid var(--line)}
+    header .wrap,nav,.section-title,footer .wrap {display:flex;align-items:center;justify-content:space-between}
+    header .wrap {min-height:78px}
+    .brand {color:var(--ink);font:600 25px/1 var(--serif);letter-spacing:-.8px;gap:11px}
+    .brand svg {width:32px;height:32px;color:var(--green)}
+    nav {gap:34px;color:var(--muted);font-size:15px;font-weight:500}
+    nav a {position:relative;padding:12px 0}
+    nav a[aria-current] {color:var(--green)}
+    nav a[aria-current]::after {content:"";position:absolute;bottom:3px;height:2px;background:currentColor;left:0;right:0}
+    #mode {display:grid;place-items:center;width:38px;height:38px;border-radius:50%}
+    #mode:hover {background:var(--wash)}
+    #mode .icon {width:20px;height:20px}
+    #mode .sun,[data-theme="dark"] #mode .moon {display:none}
+    [data-theme="dark"] #mode .sun {display:block}
+    main.wrap {display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(52px,7vw,100px);padding-top:64px;padding-bottom:72px}
+    aside {align-self:start;position:sticky;top:117px}
+    .art {width:210px;max-width:100%;margin:0 auto; border-radius:50%;}
+    .topics {margin:37px 0 0 6px}
+    .topics h2 {font:600 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:1.7px;color:var(--muted);margin-bottom:15px}
+    .topics a {display:flex;align-items:center;gap:12px;padding:8px 0;line-height:1.4;font-size:15px}
+    .topics .icon {color:var(--green);width:21px;height:21px;stroke-width:1.55}
+    h1,h2,h3,p {margin:0}
+    h1,h2,h3 {font-family:var(--serif);color:var(--ink)}
+    h1 {font-weight:400;letter-spacing:-.048em;line-height:1.1;font-size:clamp(48px,4.6vw,66px);margin:0 0 18px}
+    h1 span {color:var(--accent)}
+    .intro {font-size:clamp(17px,1.34vw,19px);line-height:1.69;max-width:69ch;text-wrap:pretty}
+    .intro em {color:var(--green);font-style:normal;font-weight:600}
+    #publications {margin-top:46px}
+    .section-title {border-bottom:1px solid var(--line);padding-bottom:15px;gap:12px;flex-wrap:wrap}
+    .section-title h2 {font-weight:400;font-size:33px;line-height:1.28;letter-spacing:-.034em}
+    .tool {font-size:14px;font-weight:600;line-height:1.4;color:var(--green);padding:6px 0}
+    .tool:hover,.topics a:hover,footer a:hover {text-decoration:underline;text-underline-offset:4px}
+    article {padding:25px 0 23px;border-bottom:1px solid var(--line);position:relative}
+    article:last-child {border:0}
+    article:target::before {content:"";position:absolute;left:-17px;width:3px;top:27px;bottom:26px;border-radius:3px;background:var(--accent)}
+    h3 {font-size:clamp(21px,1.75vw,24px);letter-spacing:-.017em;line-height:1.29;font-weight:600;text-wrap:pretty}
+    h3 a:hover {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+    .authors {margin-top:9px;font-size:15.5px}
+    .authors strong {color:var(--ink);font-weight:600}
+    .venue {color:var(--muted);font-size:15px;margin-top:1px}
+    .venue cite {font-style:italic}
+    .actions {display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-top:7px}
+    .actions .icon {width:15px;height:15px}
+    .actions [aria-expanded=true] .icon {transform:rotate(180deg)}
+    .more {background:var(--wash);border-radius:6px;margin-top:8px;padding:16px 19px;font-size:15.5px;position:relative;overflow-wrap:anywhere}
+    .more pre {font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+    .more .tool {margin-top:6px}
+    footer {border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+    footer .wrap {padding-block:23px}
+    @media (prefers-reduced-motion:no-preference) {html {scroll-behavior:smooth}}
+    @media (max-width:960px) {
+      main.wrap {grid-template-columns:188px minmax(0,1fr);gap:42px;padding-top:44px}
+      .topics {margin-left:0}
+      .topics a {font-size:14px;gap:8px}
+      .brand {font-size:23px}
+    }
+    @media (max-width:760px) {
+      header .wrap {min-height:64px}
+      .wrap {width:89%;max-width:640px}
+      nav {gap:19px;font-size:14px}
+      html {scroll-padding-top:78px}
+      main.wrap {display:block;padding:35px 0 32px}
+      aside {position:static;float:right;margin:0 0 8px 15px;width:clamp(90px,24vw,144px)}
+      .topics {display:none}
+      .intro {font-size:16.5px;line-height:1.65}
+      h1 {font-size:clamp(37px,7.2vw,48px);margin:0 0 14px}
+      #publications {clear:both;margin-top:32px}
+      .section-title h2 {font-size:28px}
+      .section-title {padding-bottom:10px}
+      article {padding-block:21px}
+      h3 {font-size:21px}
+      .actions {gap:4px 20px}
+      .authors,.venue {font-size:14.5px}
+      .tool {font-size:13.5px;min-height:36px}
+      article:target::before {left:-11px}
+    }
+    @media (max-width:520px) {
+      .brand {font-size:21px;gap:6px}
+      .brand svg {width:23px;height:23px}
+      nav {gap:14px;font-size:13.5px}
+      #mode {width:28px}
+      aside {width:clamp(76px,21vw,102px);margin:-2px 0 13px 12px}
+      .section-title h2 {font-size:26px}
+      .long {display:none}
+    }
+    @media (max-width:385px) {
+      .brand svg {display:none}
+      nav {gap:10px}
+      .brand {font-size:19px}
+      h1 {font-size:33px}
+      .section-title h2 {font-size:24px}
+    }
+    @media print {
+      header,aside,footer,.actions,.more,#download {display:none!important}
+      main.wrap {display:block;width:100%;padding:0}
+      article {break-inside:avoid}
+      h3 a:after {content:" (" attr(data-doi) ")";font:12px var(--sans)}
+    }
+  </style>
+</head>
+<body id="about">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="download-icon"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></g>
+      <g id="out"><path d="M5 19 19 5M6 5h13v13"/></g>
+      <g id="down"><path d="m5 9 7 7 7-7"/></g>
+      <g id="up"><path d="M12 20V4m-7 7 7-7 7 7"/></g>
+      <g id="moon"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></g>
+      <g id="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      <g id="iv-icon"><circle cx="4" cy="12" r="2.4"/><circle cx="19.5" cy="12" r="2.4"/><path d="M6.5 12h8m-3.5-3.5 3.5 3.5-3.5 3.5"/></g>
+      <g id="density"><path d="M2 19h20M2 16c3 0 4-12 8-12s3 12 12 12"/><path d="M3 16c8 0 9-8 12-8s3 8 7 8" opacity=".65"/></g>
+      <g id="med-icon"><path d="m5 16 6-10 7 10M6 18h12"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><circle cx="11.5" cy="5" r="2.2" fill="var(--paper)"/></g>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap">
+      <a class="brand inline" href="#about">
+        <svg aria-hidden="true" viewBox="0 0 36 36">
+          <path d="M5 28 17 6 31 28H5Z" stroke="currentColor" stroke-width="2" fill="none"/>
+          <circle cx="17" cy="6" r="5" fill="var(--accent)"/>
+          <circle cx="5" cy="28" r="4.7" fill="currentColor"/>
+          <circle cx="31" cy="28" r="4" fill="var(--paper)" stroke="currentColor" stroke-width="2.3"/>
+        </svg>
+        Kang Shuai
+      </a>
+      <nav aria-label="Main">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#publications">Publications</a>
+        <button id="mode" hidden aria-label="Switch to dark mode"><svg aria-hidden="true" class="icon moon" viewBox="0 0 24 24"><use href="#moon"/></svg><svg aria-hidden="true" class="icon sun" viewBox="0 0 24 24"><use href="#sun"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <aside aria-label="Research topics">
+      <!-- Original ridgeline illustration. -->
+      <svg class="art" aria-hidden="true" viewBox="0 0 240 240">
+        <defs>
+          <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#bcdad9"/><stop offset=".56" stop-color="#fff2d7"/>
+          </linearGradient>
+          <linearGradient id="light" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#ed864e"/><stop offset="1" stop-color="#ffbe78"/>
+          </linearGradient>
+          <clipPath id="orb"><circle cx="120" cy="120" r="120"/></clipPath>
+          <path id="ridge" d="M-12 165Q32 164 65 149C128 117 135 195 253 125"/>
+          <path id="near" d="M-8 156C61 159 73 207 155 172S216 137 260 143"/>
+          <path id="front" d="M-5 183C67 132 117 236 249 166"/>
+        </defs>
+        <g clip-path="url(#orb)">
+          <rect width="240" height="240" fill="url(#sky)"/>
+          <circle cx="153" cy="75" r="32" fill="url(#light)"/>
+          <g stroke="#fff9e6" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+            <path d="M16 64h62m6 0h10M50 71h60m58 9h64m-95 6h61m-46 6h31"/>
+          </g>
+          <path d="M-9 106 18 94 34 100 66 82 92 103 114 95 139 108 158 99 176 109 225 85 253 86V240H-9Z" fill="#bad5c7"/>
+          <path d="M-9 90C36 90 48 119 80 122S148 85 174 101 212 126 252 102V240H-9Z" fill="#87b9b2"/>
+          <path d="M-6 124C29 118 45 91 84 113S148 163 190 126 207 111 251 99V240H-6Z" fill="#5c9d9b"/>
+          <path d="M-9 113Q28 118 45 129C89 154 109 121 151 135S221 172 252 114V241H-9Z" fill="#337f80"/>
+          <path d="M-12 165Q32 164 65 149C128 117 135 195 253 125V250H-12Z" fill="#20686b"/>
+          <g stroke="#a5d6c7" stroke-width="1" fill="none" opacity=".64">
+            <use href="#ridge" y="0"/>
+            <use href="#ridge" y="3"/>
+            <use href="#ridge" y="6"/>
+            <use href="#ridge" y="9"/>
+            <use href="#ridge" y="12"/>
+            <use href="#ridge" y="15"/>
+            <use href="#ridge" y="18"/>
+            <use href="#ridge" y="21"/>
+            <use href="#ridge" y="24"/>
+            <use href="#ridge" y="27"/>
+            <use href="#ridge" y="30"/>
+          </g>
+          <path d="M-8 156C61 159 73 207 155 172S216 137 260 143V250H-8Z" fill="#12515b"/>
+          <g stroke="#70b3ac" stroke-width="1.2" fill="none" opacity=".76">
+            <use href="#near" y="0"/>
+            <use href="#near" y="3.7"/>
+            <use href="#near" y="7.4"/>
+            <use href="#near" y="11.100000000000001"/>
+            <use href="#near" y="14.8"/>
+            <use href="#near" y="18.5"/>
+            <use href="#near" y="22.200000000000003"/>
+            <use href="#near" y="25.900000000000002"/>
+            <use href="#near" y="29.6"/>
+            <use href="#near" y="33.300000000000004"/>
+            <use href="#near" y="37"/>
+            <use href="#near" y="40.7"/>
+            <use href="#near" y="44.400000000000006"/>
+            <use href="#near" y="48.1"/>
+            <use href="#near" y="51.800000000000004"/>
+            <use href="#near" y="55.5"/>
+          </g>
+          <path d="M-5 183C67 132 117 236 249 166V250H-5Z" fill="#103b47"/>
+          <g stroke="#4b9495" stroke-width="1" fill="none">
+            <use href="#front" y="0"/>
+            <use href="#front" y="4.1"/>
+            <use href="#front" y="8.2"/>
+            <use href="#front" y="12.299999999999999"/>
+            <use href="#front" y="16.4"/>
+            <use href="#front" y="20.5"/>
+            <use href="#front" y="24.599999999999998"/>
+            <use href="#front" y="28.699999999999996"/>
+            <use href="#front" y="32.8"/>
+            <use href="#front" y="36.9"/>
+            <use href="#front" y="41"/>
+            <use href="#front" y="45.099999999999994"/>
+            <use href="#front" y="49.199999999999996"/>
+            <use href="#front" y="53.3"/>
+            <use href="#front" y="57.39999999999999"/>
+            <use href="#front" y="61.49999999999999"/>
+            <use href="#front" y="65.6"/>
+          </g>
+          <g fill="none" stroke="#29585e" stroke-width="1.55" stroke-linecap="round">
+            <path d="M62 42q4-1 8 4 3-5 8-5M82 33q3 0 5 3 3-4 6-4M47 53q3-1 5 2 3-3 6-3"/>
+          </g>
+        </g>
+      </svg>
+      <div class="topics">
+        <h2>Research topics</h2>
+        <a href="#auxiliary"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#iv-icon"/></svg>Instrumental variables</a>
+        <a href="#identification"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#density"/></svg>Causal identification</a>
+        <a href="#mediation"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#med-icon"/></svg>Mediation analysis</a>
+      </div>
+    </aside>
+    <div class="content">
+      <section aria-labelledby="hello">
+        <h1 id="hello">This is Kang<span>.</span></h1>
+        <p class="intro">My work in <em>causal inference</em> asks how we can estimate the effect of a treatment when some of the factors that influence both treatment and outcome go unmeasured.</p>
+      </section>
+      <section id="publications" aria-labelledby="pub-heading">
+        <div class="section-title">
+          <h2 id="pub-heading">Publications</h2>
+          <button class="inline tool" id="download" hidden aria-label="Download all citations as BibTeX"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#download-icon"/></svg><span>Download <span class="long">all </span>BibTeX</span></button>
+        </div>
+        <article id="auxiliary" aria-labelledby="auxiliary-title">
+          <h3 id="auxiliary-title"><a href="https://www3.stat.sinica.edu.tw/statistica/J36N3/J36N315/J36N315.html" data-doi="10.5705/ss.202024.0006">Identifying Causal Effects Using Instrumental Variables from the Auxiliary Dataset</a></h3>
+          <p class="authors"><strong>Kang Shuai</strong>, Shanshan Luo, Wei Li, and Yangbo He</p>
+          <p class="venue"><cite>Statistica Sinica</cite> 36(3), 1347–1366 &middot; 2026</p>
+          <div class="actions">
+            <a class="tool inline" href="https://doi.org/10.5705/ss.202024.0006" aria-label="Read Identifying Causal Effects Using Instrumental Variables from the Auxiliary Dataset">Article<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#out"/></svg></a>
+            <button hidden class="inline tool" aria-controls="auxiliary-summary" aria-expanded="false">Summary<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#down"/></svg></button>
+            <button hidden class="inline tool" aria-controls="auxiliary-bib" aria-expanded="false">BibTeX<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#down"/></svg></button>
+          </div>
+          <div class="more" id="auxiliary-summary" hidden><p>What if the instrument and the outcome are never measured together? We link two datasets through a treatment observed in both, develop a three-step estimator, and apply it to the relationship between vitamin D status and body mass index.</p></div>
+          <div class="more" id="auxiliary-bib" hidden>
+            <pre>@article{shuai2026auxiliary,
+  author  = {Shuai, Kang and Luo, Shanshan and Li, Wei and He, Yangbo},
+  title   = {{Identifying Causal Effects Using Instrumental Variables from the Auxiliary Dataset}},
+  journal = {Statistica Sinica},
+  year    = {2026},
+  volume  = {36},
+  number  = {3},
+  pages   = {1347--1366},
+  doi     = {10.5705/ss.202024.0006}
+}</pre>
+            <button class="tool copy" aria-live="polite">Copy citation</button>
+          </div>
+        </article>
+        <article id="identification" aria-labelledby="identification-title">
+          <h3 id="identification-title"><a href="https://www3.stat.sinica.edu.tw/statistica/J36N3/J36N308/J36N308.html" data-doi="10.5705/ss.202023.0315">Identifiability and Estimation of Causal Effects with Non-Gaussianity and Auxiliary Covariates</a></h3>
+          <p class="authors"><strong>Kang Shuai</strong>, Shanshan Luo, Yue Zhang, Feng Xie, and Yangbo He</p>
+          <p class="venue"><cite>Statistica Sinica</cite> 36(3), 1193–1212 &middot; 2026</p>
+          <div class="actions">
+            <a class="tool inline" href="https://doi.org/10.5705/ss.202023.0315" aria-label="Read Identifiability and Estimation of Causal Effects with Non-Gaussianity and Auxiliary Covariates">Article<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#out"/></svg></a>
+            <button hidden class="inline tool" aria-controls="identification-summary" aria-expanded="false">Summary<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#down"/></svg></button>
+            <button hidden class="inline tool" aria-controls="identification-bib" aria-expanded="false">BibTeX<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#down"/></svg></button>
+          </div>
+          <div class="more" id="identification-summary" hidden><p>We show how a measured covariate and non-Gaussian variation in the treatment can help identify causal effects under assumptions on the hidden confounders. We extend the argument to multiple treatments and study the effect of trade on income.</p></div>
+          <div class="more" id="identification-bib" hidden>
+            <pre>@article{shuai2026nongaussianity,
+  author  = {Shuai, Kang and Luo, Shanshan and Zhang, Yue and Xie, Feng and He, Yangbo},
+  title   = {{Identifiability and Estimation of Causal Effects with Non-Gaussianity and Auxiliary Covariates}},
+  journal = {Statistica Sinica},
+  year    = {2026},
+  volume  = {36},
+  number  = {3},
+  pages   = {1193--1212},
+  doi     = {10.5705/ss.202023.0315}
+}</pre>
+            <button class="tool copy" aria-live="polite">Copy citation</button>
+          </div>
+        </article>
+        <article id="mediation" aria-labelledby="mediation-title">
+          <h3 id="mediation-title"><a href="https://projecteuclid.org/journals/electronic-journal-of-statistics/volume-20/issue-1/Mediation-analysis-with-unmeasured-confounding-between-parallel-mediators-and-outcome/10.1214/26-EJS2517.full" data-doi="10.1214/26-EJS2517">Mediation analysis with unmeasured confounding between parallel mediators and outcome</a></h3>
+          <p class="authors"><strong>Kang Shuai</strong>, Lan Liu, Yangbo He, and Wei Li</p>
+          <p class="venue"><cite>Electronic Journal of Statistics</cite> 20(1), 1388–1427 &middot; 2026</p>
+          <div class="actions">
+            <a class="tool inline" href="https://doi.org/10.1214/26-EJS2517" aria-label="Read Mediation analysis with unmeasured confounding between parallel mediators and outcome">Article<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#out"/></svg></a>
+            <button hidden class="inline tool" aria-controls="mediation-summary" aria-expanded="false">Summary<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#down"/></svg></button>
+            <button hidden class="inline tool" aria-controls="mediation-bib" aria-expanded="false">BibTeX<svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#down"/></svg></button>
+          </div>
+          <div class="more" id="mediation-summary" hidden><p>Several mediators may share unmeasured causes with the outcome. We construct a proxy for this confounding and use it to select mediation pathways. In a mouse study, we examine which changes in gene expression may carry the effect of a genetic variant on obesity.</p></div>
+          <div class="more" id="mediation-bib" hidden>
+            <pre>@article{shuai2026mediation,
+  author  = {Shuai, Kang and Liu, Lan and He, Yangbo and Li, Wei},
+  title   = {{Mediation analysis with unmeasured confounding between parallel mediators and outcome}},
+  journal = {Electronic Journal of Statistics},
+  year    = {2026},
+  volume  = {20},
+  number  = {1},
+  pages   = {1388--1427},
+  doi     = {10.1214/26-EJS2517}
+}</pre>
+            <button class="tool copy" aria-live="polite">Copy citation</button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap"><span>© 2026 Kang Shuai</span><a class="inline" href="#about">Back to top <svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#up"/></svg></a></div>
+  </footer>
+  <script>
+    const root = document.documentElement;
+    const theme = document.querySelector('#mode');
+    function setTheme(dark) {
+      root.dataset.theme = dark ? 'dark' : 'light';
+      theme.title = 'Switch to ' + (dark ? 'light' : 'dark') + ' mode';
+      theme.setAttribute('aria-label', theme.title);
+    }
+    setTheme(root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches));
+    theme.hidden = false;
+    theme.addEventListener('click', () => {
+      setTheme(root.dataset.theme !== 'dark');
+      try { localStorage.setItem('ks-theme', root.dataset.theme); } catch {}
+    });
+    const navLinks = document.querySelectorAll('nav a');
+    const pubs = document.querySelector('#publications');
+    function updateNav(){
+      const active = pubs.getBoundingClientRect().top <= 130 || (scrollY > 30 && innerHeight + scrollY >= root.scrollHeight - 2);
+      navLinks.forEach((link,i) => {
+        if(i === Number(active)) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    updateNav();
+    addEventListener('scroll', updateNav, {passive:true});
+    addEventListener('resize', updateNav);
+    document.querySelectorAll('button[aria-controls]').forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        const opening = panel.hidden;
+        button.closest('article').querySelectorAll('button[aria-controls]').forEach(other => {
+          const show = other === button && opening;
+          other.setAttribute('aria-expanded', String(show));
+          document.getElementById(other.getAttribute('aria-controls')).hidden = !show;
+        });
+        updateNav();
+      });
+    });
+    document.querySelectorAll('.copy').forEach(button => {
+      button.addEventListener('click', async () => {
+        const pre = button.previousElementSibling;
+        try {
+          await navigator.clipboard.writeText(pre.textContent);
+          button.textContent = 'Copied!';
+        } catch {
+          const selection = getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(pre);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.textContent = 'Citation selected — use Copy';
+        }
+        setTimeout(() => button.textContent = 'Copy citation', 2800);
+      });
+    });
+    const download = document.querySelector('#download');
+    download.hidden = false;
+    download.addEventListener('click', () => {
+      const bib = [...document.querySelectorAll('article pre')].map(node => node.textContent).join('\n\n') + '\n';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([bib],{type:'text/plain;charset=utf-8'}));
+      a.download = 'kang-shuai-publications.bib';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+  </script>
+</body>
+</html>
