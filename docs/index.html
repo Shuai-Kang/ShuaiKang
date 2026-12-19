@@ -57,7 +57,7 @@
     [data-theme="dark"] #mode .sun {display:block}
     main.wrap {display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(52px,7vw,100px);padding-top:64px;padding-bottom:72px}
     aside {align-self:start;position:sticky;top:117px}
-    .art {width:210px;max-width:100%;margin:0 auto; border-radius:50%;}
+    .art {display:block;width:210px;max-width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin:0 auto;border-radius:50%;}
     .topics {margin:37px 0 0 6px}
     .topics h2 {font:600 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:1.7px;color:var(--muted);margin-bottom:15px}
     .topics a {display:flex;align-items:center;gap:12px;padding:8px 0;line-height:1.4;font-size:15px}
@@ -185,88 +185,7 @@
   </header>
   <main id="main" class="wrap">
     <aside aria-label="Research topics">
-      <!-- Original ridgeline illustration. -->
-      <svg class="art" aria-hidden="true" viewBox="0 0 240 240">
-        <defs>
-          <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
-            <stop stop-color="#bcdad9"/><stop offset=".56" stop-color="#fff2d7"/>
-          </linearGradient>
-          <linearGradient id="light" x1="0" x2="0" y1="0" y2="1">
-            <stop stop-color="#ed864e"/><stop offset="1" stop-color="#ffbe78"/>
-          </linearGradient>
-          <clipPath id="orb"><circle cx="120" cy="120" r="120"/></clipPath>
-          <path id="ridge" d="M-12 165Q32 164 65 149C128 117 135 195 253 125"/>
-          <path id="near" d="M-8 156C61 159 73 207 155 172S216 137 260 143"/>
-          <path id="front" d="M-5 183C67 132 117 236 249 166"/>
-        </defs>
-        <g clip-path="url(#orb)">
-          <rect width="240" height="240" fill="url(#sky)"/>
-          <circle cx="153" cy="75" r="32" fill="url(#light)"/>
-          <g stroke="#fff9e6" stroke-width="1.6" stroke-linecap="round" opacity=".85">
-            <path d="M16 64h62m6 0h10M50 71h60m58 9h64m-95 6h61m-46 6h31"/>
-          </g>
-          <path d="M-9 106 18 94 34 100 66 82 92 103 114 95 139 108 158 99 176 109 225 85 253 86V240H-9Z" fill="#bad5c7"/>
-          <path d="M-9 90C36 90 48 119 80 122S148 85 174 101 212 126 252 102V240H-9Z" fill="#87b9b2"/>
-          <path d="M-6 124C29 118 45 91 84 113S148 163 190 126 207 111 251 99V240H-6Z" fill="#5c9d9b"/>
-          <path d="M-9 113Q28 118 45 129C89 154 109 121 151 135S221 172 252 114V241H-9Z" fill="#337f80"/>
-          <path d="M-12 165Q32 164 65 149C128 117 135 195 253 125V250H-12Z" fill="#20686b"/>
-          <g stroke="#a5d6c7" stroke-width="1" fill="none" opacity=".64">
-            <use href="#ridge" y="0"/>
-            <use href="#ridge" y="3"/>
-            <use href="#ridge" y="6"/>
-            <use href="#ridge" y="9"/>
-            <use href="#ridge" y="12"/>
-            <use href="#ridge" y="15"/>
-            <use href="#ridge" y="18"/>
-            <use href="#ridge" y="21"/>
-            <use href="#ridge" y="24"/>
-            <use href="#ridge" y="27"/>
-            <use href="#ridge" y="30"/>
-          </g>
-          <path d="M-8 156C61 159 73 207 155 172S216 137 260 143V250H-8Z" fill="#12515b"/>
-          <g stroke="#70b3ac" stroke-width="1.2" fill="none" opacity=".76">
-            <use href="#near" y="0"/>
-            <use href="#near" y="3.7"/>
-            <use href="#near" y="7.4"/>
-            <use href="#near" y="11.100000000000001"/>
-            <use href="#near" y="14.8"/>
-            <use href="#near" y="18.5"/>
-            <use href="#near" y="22.200000000000003"/>
-            <use href="#near" y="25.900000000000002"/>
-            <use href="#near" y="29.6"/>
-            <use href="#near" y="33.300000000000004"/>
-            <use href="#near" y="37"/>
-            <use href="#near" y="40.7"/>
-            <use href="#near" y="44.400000000000006"/>
-            <use href="#near" y="48.1"/>
-            <use href="#near" y="51.800000000000004"/>
-            <use href="#near" y="55.5"/>
-          </g>
-          <path d="M-5 183C67 132 117 236 249 166V250H-5Z" fill="#103b47"/>
-          <g stroke="#4b9495" stroke-width="1" fill="none">
-            <use href="#front" y="0"/>
-            <use href="#front" y="4.1"/>
-            <use href="#front" y="8.2"/>
-            <use href="#front" y="12.299999999999999"/>
-            <use href="#front" y="16.4"/>
-            <use href="#front" y="20.5"/>
-            <use href="#front" y="24.599999999999998"/>
-            <use href="#front" y="28.699999999999996"/>
-            <use href="#front" y="32.8"/>
-            <use href="#front" y="36.9"/>
-            <use href="#front" y="41"/>
-            <use href="#front" y="45.099999999999994"/>
-            <use href="#front" y="49.199999999999996"/>
-            <use href="#front" y="53.3"/>
-            <use href="#front" y="57.39999999999999"/>
-            <use href="#front" y="61.49999999999999"/>
-            <use href="#front" y="65.6"/>
-          </g>
-          <g fill="none" stroke="#29585e" stroke-width="1.55" stroke-linecap="round">
-            <path d="M62 42q4-1 8 4 3-5 8-5M82 33q3 0 5 3 3-4 6-4M47 53q3-1 5 2 3-3 6-3"/>
-          </g>
-        </g>
-      </svg>
+      <img class="art" src="https://i1.rgstatic.net/ii/profile.image/11431281127192998-1678967350794_Q128/Kang_Shuai9.jpg" alt="Portrait of Kang Shuai" width="210" height="210" referrerpolicy="no-referrer">
       <div class="topics">
         <h2>Research topics</h2>
         <a href="#auxiliary"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#iv-icon"/></svg>Instrumental variables</a>
