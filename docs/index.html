@@ -59,6 +59,10 @@
     aside {align-self:start;position:sticky;top:117px}
     .art {display:block;width:210px;max-width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin:0 auto;border-radius:50%;}
     .topics {margin:37px 0 0 6px}
+    .topics.contact {margin-top:24px}
+    .topics.contact h2 {margin-bottom:2px}
+    .topics.contact a {color:var(--green);overflow-wrap:anywhere}
+    .mobile-email {display:none}
     .topics h2 {font:600 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:1.7px;color:var(--muted);margin-bottom:15px}
     .topics a {display:flex;align-items:center;gap:12px;padding:8px 0;line-height:1.4;font-size:15px}
     .topics .icon {color:var(--green);width:21px;height:21px;stroke-width:1.55}
@@ -115,6 +119,7 @@
       main.wrap {display:block;padding:35px 0 32px}
       aside {position:static;float:right;margin:0 0 8px 15px;width:clamp(90px,24vw,144px)}
       .topics {display:none}
+      .mobile-email {display:block;overflow-wrap:anywhere}
       .intro {font-size:16.5px;line-height:1.65}
       h1 {font-size:clamp(37px,7.2vw,48px);margin:0 0 14px}
       #publications {clear:both;margin-top:32px}
@@ -185,13 +190,17 @@
     </div>
   </header>
   <main id="main" class="wrap">
-    <aside aria-label="Research topics">
+    <aside aria-label="Research topics and contact">
       <img class="art" src="https://i1.rgstatic.net/ii/profile.image/11431281127192998-1678967350794_Q128/Kang_Shuai9.jpg" alt="Portrait of Kang Shuai" width="210" height="210" referrerpolicy="no-referrer">
       <div class="topics">
         <h2>Research topics</h2>
         <a href="#auxiliary"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#iv-icon"/></svg>Instrumental variables</a>
         <a href="#identification"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#density"/></svg>Causal identification</a>
         <a href="#mediation"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#med-icon"/></svg>Mediation analysis</a>
+      </div>
+      <div class="topics contact">
+        <h2>Email</h2>
+        <a href="mailto:kang.shuai@nus.edu.sg">kang.shuai@nus.edu.sg</a>
       </div>
     </aside>
     <div class="content">
@@ -200,6 +209,7 @@
         <p class="intro">I am currently a postdoctoral researcher in the Department of Statistics and Data Science at the <em>National University of Singapore</em> (NUS), working with <a href="https://yaozhang24.github.io/yaozhang.github.io/">Prof. Yao Zhang</a>. I joined the department on <time datetime="2026-10-12">October 12, 2026</time>.</p>
         <p class="intro">Previously, I earned my degrees from Peking University and Zhejiang University. I was also a visiting student researcher at UC Berkeley from January to May 2024.</p>
         <p class="intro">My research focuses on <em>causal inference</em>, with particular interest in methods such as identification of causal effects using auxiliary variables and non-Gaussianity, causal peer effects, mediation pathway selection, data fusion, and factorial instrumental variables.</p>
+        <p class="intro mobile-email"><a href="mailto:kang.shuai@nus.edu.sg">kang.shuai@nus.edu.sg</a></p>
         <p class="intro">I enjoy engaging in conversations with people from diverse backgrounds, as it allows me to gain fresh perspectives on a wide range of topics. In my free time, I stay active through badminton, tennis, table tennis, and climbing.</p>
         <dl class="background" aria-label="Previous appointment and education">
           <dt>Oct 2025 – Sep 2026</dt>
